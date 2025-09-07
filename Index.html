@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+        color: #222;
+        min-height: 100vh;
+      }
+      header, footer {
+        background: #003366;
+        color: white;
+        text-align: center;
+        padding: 1rem;
+      }
+      main {
+        padding: 1.5rem;
+        max-width: 900px;
+        margin: auto;
+      }
+      form {
+        display: flex;
+        gap: 0.5rem;
+        justify-content: center;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+      }
+      input[type="text"], select {
+        padding: 0.6rem;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 1rem;
+        min-width: 200px;
+      }
+      button {
+        padding: 0.6rem 1rem;
+        border: none;
+        border-radius: 6px;
+        background: #0077cc;
+        color: white;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+      button:hover { background: #005fa3; }
+      section {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 1rem;
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+      h2 { margin-top: 0; color: #003366; }
+      .forecast {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 1rem;
+      }
+      .day {
+        background: #f0f8ff;
+        border-radius: 10px;
+        padding: 0.8rem;
+        text-align: center;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      }
+      .icon { margin: 0.3rem 0; }
+      
+
+.currentWeather {
+  width: 240px;
+  height: 360px;
+  background: rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 18px 9px rgba(255, 255, 255, 0.9);
+  position: relative;
+  overflow: hidden;
+}
+
+.currentWeather::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.8),
+    transparent
+  );
+}
+
+#currentWeather::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.8),
+    transparent,
+    rgba(255, 255, 255, 0.3)
+  );
+}
+      
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>🌤️ Location Weather Dashboard</h1>
+    </header>
+
+    <main>
+      <form method="POST">
+        <input type="text" name="city" placeholder="Enter city name (leave blank for auto-detect)" />
+        <select name="units">
+          <option value="metric" {% if units == 'metric' %}selected{% endif %}>Celsius (°C)</option>
+          <option value="imperial" {% if units == 'imperial' %}selected{% endif %}>Fahrenheit (°F)</option>
+        </select>
+        <button type="submit">Get Weather</button>
+      </form>
+
+      <!-- Current Weather -->
+      <section id="currentWeather">
+        <h2>Current Weather</h2>
+        {% if weather %}
+          {% if weather.error %}
+            <p style="color: red">{{ weather.error }}</p>
+          {% else %}
+            <div class="icon">
+              <img src="http://openweathermap.org/img/wn/{{ weather.icon }}@2x.png" alt="icon" />
+            </div>
+            <p><strong>City:</strong> {{ weather.city }}</p>
+            <p><strong>Condition:</strong> {{ weather.condition }}</p>
+            <p>🌡️ Temp: {{ weather.temperature }}{{ unit_symbol }}</p>
+            <p>🤔 Feels Like: {{ weather.feels_like }}{{ unit_symbol }}</p>
+            <p>⬆️ Max: {{ weather.temp_max }}{{ unit_symbol }} | ⬇️ Min: {{ weather.temp_min }}{{ unit_symbol }}</p>
+            <p>💨 Wind: {{ weather.wind }} m/s</p>
+            <p>💧 Humidity: {{ weather.humidity }}%</p>
+            <p>🔵 Pressure: {{ weather.pressure }} hPa</p>
+            <p>🌅 Sunrise: {{ weather.sunrise }} | 🌇 Sunset: {{ weather.sunset }}</p>
+          {% endif %}
+        {% else %}
+          <p>Enter a city or leave blank to auto-detect location.</p>
+        {% endif %}
+      </section>
+
+      <!-- Forecast -->
+      <section id="forecast">
+        <h2>5-Day Forecast</h2>
+        {% if forecast %}
+          {% if forecast.error %}
+            <p style="color: red">{{ forecast.error }}</p>
+          {% else %}
+            <div class="forecast">
+              {% for day in forecast %}
+                <div class="day">
+                  <h3>{{ day.date }}</h3>
+                  <div class="icon">
+                    <img src="http://openweathermap.org/img/wn/{{ day.icon }}@2x.png" alt="icon" />
+                  </div>
+                  <p><strong>{{ day.condition }}</strong></p>
+                  <p>🌡️ {{ day.temp }}{{ unit_symbol }}</p>
+                  <p>💨 {{ day.wind }} m/s</p>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% else %}
+          <p>Forecast will appear here.</p>
+        {% endif %}
+      </section>
+    </main>
+
+    <footer>
+      <p>Powered by OpenWeatherMap API | Built with Flask, HTML, and CSS</p>
+    </footer>
+  </body>
+</html>
