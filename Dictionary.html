@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dictionary</title>
+    <link rel="stylesheet" href="Dictionary.css">
+</head>
+<body>
+    
+    <div class="container">
+        <h1>Dictionary</h1>
+        <div class="search-box">
+            <input type="text" id="word-input" placeholder="Enter a word...">
+            <button id="search-btn">Search</button>
+        </div>
+
+        <div class="view-controls">
+            <button id="stacked-view-btn" class="view-btn active" title="Stacked View">☰</button>
+            <button id="grid-view-btn" class="view-btn" title="Grid View">⊞</button>
+        </div>
+
+        <div id="result-header-container"></div>
+        <div id="result-body-container"></div>
+        
+        <div id="wotd-container"></div>
+    </div>
+    <script src="Dictionary.js"></script>
+</body>
+</html>

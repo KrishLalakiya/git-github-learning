@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lexica</title>
+    <link rel="stylesheet" href="look.css">
+</head>
+<body>
+    <div class="main-container">
+        <div class="content-column">
+            <div class="container">
+                <div id="wotd-container">
+                    </div>
+                <div class="search-box">
+                    <input type="text" id="word-input" placeholder="Enter a word...">
+                    <button id="search-btn">Search</button>
+                </div>
+                <div class="view-controls">
+                    <button id="stacked-view-btn" class="view-btn active" title="Stacked View">☰</button>
+                    <button id="grid-view-btn" class="view-btn" title="Grid View">⊞</button>
+                </div>
+                <div id="result-header-container"></div>
+                <div id="result-body-container">
+                    <p class="empty-state">Type a word above to get started!</p>
+                </div>
+            </div>
+        </div>
+        <div class="history-column">
+            <div id="history-container">
+                <h2>Search History</h2>
+                <div id="history-list"></div>
+            </div>
+        </div>
+    </div>
+    <script src="brain.js"></script>
+</body>
+</html>
